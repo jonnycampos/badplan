@@ -1,0 +1,238 @@
+name: Deploy BadPlan (Web & Google Play)
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump_type:
+        description: 'Tipo de incremento de versión'
+        required: true
+        default: 'patch'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+          - none
+      target:
+        description: 'Qué desplegar'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - web
+          - android
+          - metadata_only
+      sync_metadata:
+        description: 'Sincronizar ficha de Play Store (imágenes y textos)'
+        required: false
+        default: false
+        type: boolean
+      flavor:
+        description: 'Android Flavor'
+        required: true
+        default: 'production'
+        type: choice
+        options:
+          - production
+          - staging
+      play_track:
+        description: 'Track de Google Play'
+        required: true
+        default: 'internal'
+        type: choice
+        options:
+          - internal
+          - production
+          - beta
+          - alpha
+
+permissions:
+  contents: write
+
+jobs:
+  version:
+    name: 🏷️ Bumping Version & Git Tag
+    if: ${{ github.event.inputs.target != 'metadata_only' }}
+    runs-on: ubuntu-latest
+    outputs:
+      new_version: ${{ steps.bump.outputs.new_version }}
+      new_semantic: ${{ steps.bump.outputs.new_semantic }}
+      new_build: ${{ steps.bump.outputs.new_build }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          channel: 'stable'
+          cache: true
+
+      - name: Bump Version in pubspec.yaml
+        id: bump
+        run: |
+          dart run scripts/bump_version.dart "${{ github.event.inputs.bump_type || 'patch' }}"
+
+      - name: Commit & Push Version Change
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pubspec.yaml
+          if git diff --staged --quiet; then
+            echo "No hay cambios de versión"
+          else
+            git commit -m "chore(release): bump version to ${{ steps.bump.outputs.new_version }} [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            git tag -f "v${{ steps.bump.outputs.new_semantic }}"
+            git push origin "refs/tags/v${{ steps.bump.outputs.new_semantic }}" --force
+          fi
+
+  deploy-web:
+    name: 🌐 Deploy Web (Firebase Hosting)
+    needs: version
+    if: ${{ always() && (github.event.inputs.target == 'all' || github.event.inputs.target == 'web') && (needs.version.result == 'success' || needs.version.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          channel: 'stable'
+          cache: true
+
+      - name: Configure Firebase Environment (Production)
+        shell: pwsh
+        run: |
+          ./scripts/select-firebase-env.ps1 -Env prod
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Build Web
+        run: flutter build web --release --dart-define=BUILD_ENV=prod
+
+      - name: Deploy to Firebase Hosting (Production)
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: |
+          npx firebase-tools deploy --only hosting --token "$FIREBASE_TOKEN"
+
+  deploy-android:
+    name: 📱 Deploy Android (Google Play)
+    needs: version
+    if: ${{ always() && (github.event.inputs.target == 'all' || github.event.inputs.target == 'android' || github.event.inputs.target == 'metadata_only') && (needs.version.result == 'success' || needs.version.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Java 17
+        if: ${{ github.event.inputs.target != 'metadata_only' }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        if: ${{ github.event.inputs.target != 'metadata_only' }}
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          channel: 'stable'
+          cache: true
+
+      - name: Configure Environment (Production)
+        if: ${{ github.event.inputs.target != 'metadata_only' }}
+        shell: pwsh
+        run: |
+          ./scripts/select-firebase-env.ps1 -Env prod
+
+      - name: Configure Keystore & key.properties
+        if: ${{ github.event.inputs.target != 'metadata_only' }}
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > badplan_release.jks
+          cat <<EOF > android/key.properties
+          storeFile=../../badplan_release.jks
+          storePassword=${{ secrets.ANDROID_STORE_PASSWORD }}
+          keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}
+          keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}
+          EOF
+
+      - name: Get Flutter dependencies
+        if: ${{ github.event.inputs.target != 'metadata_only' }}
+        run: flutter pub get
+
+      - name: Build Android App Bundle (AAB)
+        if: ${{ github.event.inputs.target != 'metadata_only' }}
+        run: |
+          FLAVOR="${{ github.event.inputs.flavor || 'production' }}"
+          flutter build appbundle --flavor "$FLAVOR" --dart-define=BUILD_ENV=prod
+
+      - name: Upload AAB Artifact
+        if: ${{ github.event.inputs.target != 'metadata_only' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-bundle
+          path: |
+            build/app/outputs/bundle/*Release/*.aab
+          if-no-files-found: error
+
+      - name: Setup Play Store Service Account JSON
+        env:
+          RAW_SECRET: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if echo "$RAW_SECRET" | grep -q "^{"; then
+            echo "$RAW_SECRET" > play_service_account.json
+            echo "$RAW_SECRET" > android/play_service_account.json
+          else
+            echo "$RAW_SECRET" | base64 -d > play_service_account.json
+            echo "$RAW_SECRET" | base64 -d > android/play_service_account.json
+          fi
+
+      - name: Deploy to Google Play
+        if: ${{ github.event.inputs.target != 'metadata_only' }}
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: play_service_account.json
+          packageName: ${{ (github.event.inputs.flavor == 'staging') && 'com.badplan.app.staging' || 'com.badplan.app' }}
+          releaseFiles: ${{ (github.event.inputs.flavor == 'staging') && 'build/app/outputs/bundle/stagingRelease/app-staging-release.aab' || 'build/app/outputs/bundle/productionRelease/app-production-release.aab' }}
+          track: ${{ github.event.inputs.play_track || 'internal' }}
+          status: completed
+
+      - name: Setup Ruby for Fastlane
+        if: ${{ github.event.inputs.sync_metadata == true || github.event.inputs.target == 'metadata_only' }}
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+          working-directory: android
+
+      - name: Deploy Play Store Metadata & Images
+        if: ${{ github.event.inputs.sync_metadata == true || github.event.inputs.target == 'metadata_only' }}
+        working-directory: android
+        env:
+          SUPPLY_JSON_KEY: play_service_account.json
+        run: |
+          if [ -d "fastlane/metadata/android" ]; then
+            bundle exec fastlane android upload_play_metadata
+          else
+            echo "⚠️ No se encontró fastlane/metadata/android"
+          fi

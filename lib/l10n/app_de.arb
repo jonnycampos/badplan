@@ -1,0 +1,45 @@
+{
+  "@@locale": "de",
+  "appTitle": "BadPlan",
+  "gameLevel": "Level {level}",
+  "@gameLevel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "gameExecutePlan": "PLAN AUSFÜHREN!",
+  "gamePlanningPhase": "Plane deine Schritte",
+  "gameExecutingPhase": "Ausführen...",
+  "gameMovesRemaining": "Züge: {max} ({remaining} übrig)",
+  "@gameMovesRemaining": {
+    "placeholders": {
+      "max": { "type": "int" },
+      "remaining": { "type": "int" }
+    }
+  },
+  "gameActionMoveUp": "Hoch",
+  "gameActionMoveDown": "Runter",
+  "gameActionMoveLeft": "Links",
+  "gameActionMoveRight": "Rechts",
+  "gameActionJump": "Springen",
+  "gameActionWait": "Warten",
+  "gameActionPickup": "Aufheben",
+  "gameGiftsCollected": "Geschenke: {collected} / {total}",
+  "@gameGiftsCollected": {
+    "placeholders": {
+      "collected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "gameVictoryTitle": "Perfekter Plan!",
+  "gameVictoryMessage": "Du hast das Ziel erfolgreich erreicht.",
+  "gameNextLevel": "Nächstes Level",
+  "gameDefeatTitle": "Schlechter Plan!",
+  "gameDefeatObstacle": "Ein Hindernis hat dich erwischt!",
+  "gameDefeatWater": "Du bist ins Wasser gefallen!",
+  "gameDefeatOutOfBounds": "Du hast das Spielfeld verlassen!",
+  "gameRetry": "Wiederholen",
+  "gameClearPlan": "Löschen",
+  "gameMaxStepsReached": "Maximale Schrittzahl erreicht",
+  "gameEmptyPlan": "Füge mindestens eine Aktion hinzu"
+}

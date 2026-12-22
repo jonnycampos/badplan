@@ -1,0 +1,45 @@
+{
+  "@@locale": "en",
+  "appTitle": "BadPlan",
+  "gameLevel": "Level {level}",
+  "@gameLevel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "gameExecutePlan": "EXECUTE PLAN!",
+  "gamePlanningPhase": "Plan your moves",
+  "gameExecutingPhase": "Executing...",
+  "gameMovesRemaining": "Moves: {max} ({remaining} left)",
+  "@gameMovesRemaining": {
+    "placeholders": {
+      "max": { "type": "int" },
+      "remaining": { "type": "int" }
+    }
+  },
+  "gameActionMoveUp": "Up",
+  "gameActionMoveDown": "Down",
+  "gameActionMoveLeft": "Left",
+  "gameActionMoveRight": "Right",
+  "gameActionJump": "Jump",
+  "gameActionWait": "Wait",
+  "gameActionPickup": "Pickup",
+  "gameGiftsCollected": "Gifts: {collected} / {total}",
+  "@gameGiftsCollected": {
+    "placeholders": {
+      "collected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "gameVictoryTitle": "Perfect Plan!",
+  "gameVictoryMessage": "You reached the exit successfully.",
+  "gameNextLevel": "Next Level",
+  "gameDefeatTitle": "Bad Plan!",
+  "gameDefeatObstacle": "An obstacle caught you!",
+  "gameDefeatWater": "You fell into the water!",
+  "gameDefeatOutOfBounds": "You went out of bounds!",
+  "gameRetry": "Retry",
+  "gameClearPlan": "Clear",
+  "gameMaxStepsReached": "Max steps limit reached",
+  "gameEmptyPlan": "Add at least one move before starting"
+}

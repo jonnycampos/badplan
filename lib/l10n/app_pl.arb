@@ -1,0 +1,45 @@
+{
+  "@@locale": "pl",
+  "appTitle": "BadPlan",
+  "gameLevel": "Poziom {level}",
+  "@gameLevel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "gameExecutePlan": "WYKONAJ PLAN!",
+  "gamePlanningPhase": "Zaplanuj ruchy",
+  "gameExecutingPhase": "Wykonywanie...",
+  "gameMovesRemaining": "Ruchy: {max} (pozostało {remaining})",
+  "@gameMovesRemaining": {
+    "placeholders": {
+      "max": { "type": "int" },
+      "remaining": { "type": "int" }
+    }
+  },
+  "gameActionMoveUp": "Góra",
+  "gameActionMoveDown": "Dół",
+  "gameActionMoveLeft": "Lewo",
+  "gameActionMoveRight": "Prawo",
+  "gameActionJump": "Skok",
+  "gameActionWait": "Czekaj",
+  "gameActionPickup": "Zbierz",
+  "gameGiftsCollected": "Prezenty: {collected} / {total}",
+  "@gameGiftsCollected": {
+    "placeholders": {
+      "collected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "gameVictoryTitle": "Genialny Plan!",
+  "gameVictoryMessage": "Dotarłeś do wyjścia!",
+  "gameNextLevel": "Następny Poziom",
+  "gameDefeatTitle": "Zły Plan!",
+  "gameDefeatObstacle": "Przeszkoda cię dopadła!",
+  "gameDefeatWater": "Wpadłeś do wody!",
+  "gameDefeatOutOfBounds": "Wypadłeś z planszy!",
+  "gameRetry": "Spróbuj ponownie",
+  "gameClearPlan": "Wyczyść",
+  "gameMaxStepsReached": "Osiągnięto limit ruchów",
+  "gameEmptyPlan": "Dodaj przynajmniej jeden ruch"
+}

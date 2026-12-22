@@ -1,0 +1,45 @@
+{
+  "@@locale": "fr",
+  "appTitle": "BadPlan",
+  "gameLevel": "Niveau {level}",
+  "@gameLevel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "gameExecutePlan": "EXÉCUTER LE PLAN !",
+  "gamePlanningPhase": "Planifiez vos actions",
+  "gameExecutingPhase": "Exécution...",
+  "gameMovesRemaining": "Coups : {max} ({remaining} restants)",
+  "@gameMovesRemaining": {
+    "placeholders": {
+      "max": { "type": "int" },
+      "remaining": { "type": "int" }
+    }
+  },
+  "gameActionMoveUp": "Haut",
+  "gameActionMoveDown": "Bas",
+  "gameActionMoveLeft": "Gauche",
+  "gameActionMoveRight": "Droite",
+  "gameActionJump": "Sauter",
+  "gameActionWait": "Attendre",
+  "gameActionPickup": "Ramasser",
+  "gameGiftsCollected": "Cadeaux : {collected} / {total}",
+  "@gameGiftsCollected": {
+    "placeholders": {
+      "collected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "gameVictoryTitle": "Plan Parfait !",
+  "gameVictoryMessage": "Vous avez atteint la sortie avec succès.",
+  "gameNextLevel": "Niveau Suivant",
+  "gameDefeatTitle": "Mauvais Plan !",
+  "gameDefeatObstacle": "Un obstacle vous a attrapé !",
+  "gameDefeatWater": "Vous êtes tombé dans l'eau !",
+  "gameDefeatOutOfBounds": "Vous êtes sorti de la zone !",
+  "gameRetry": "Réessayer",
+  "gameClearPlan": "Effacer",
+  "gameMaxStepsReached": "Limite de mouvements atteinte",
+  "gameEmptyPlan": "Ajoutez au moins une action avant de lancer"
+}

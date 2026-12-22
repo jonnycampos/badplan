@@ -1,0 +1,45 @@
+{
+  "@@locale": "no",
+  "appTitle": "BadPlan",
+  "gameLevel": "Nivå {level}",
+  "@gameLevel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "gameExecutePlan": "UTFØR PLAN!",
+  "gamePlanningPhase": "Planlegg trekkene dine",
+  "gameExecutingPhase": "Utfører...",
+  "gameMovesRemaining": "Trekk: {max} ({remaining} igjen)",
+  "@gameMovesRemaining": {
+    "placeholders": {
+      "max": { "type": "int" },
+      "remaining": { "type": "int" }
+    }
+  },
+  "gameActionMoveUp": "Opp",
+  "gameActionMoveDown": "Ned",
+  "gameActionMoveLeft": "Venstre",
+  "gameActionMoveRight": "Høyre",
+  "gameActionJump": "Hopp",
+  "gameActionWait": "Vent",
+  "gameActionPickup": "Plukk opp",
+  "gameGiftsCollected": "Gaver: {collected} / {total}",
+  "@gameGiftsCollected": {
+    "placeholders": {
+      "collected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "gameVictoryTitle": "Perfekt Plan!",
+  "gameVictoryMessage": "Du kom deg til utgangen!",
+  "gameNextLevel": "Neste Nivå",
+  "gameDefeatTitle": "Dårlig Plan!",
+  "gameDefeatObstacle": "Et hinder tok deg!",
+  "gameDefeatWater": "Du falt i vannet!",
+  "gameDefeatOutOfBounds": "Du gikk ut av brettet!",
+  "gameRetry": "Prøv igjen",
+  "gameClearPlan": "Tøm",
+  "gameMaxStepsReached": "Maks antall trekk nådd",
+  "gameEmptyPlan": "Legg til minst ett trekk før start"
+}

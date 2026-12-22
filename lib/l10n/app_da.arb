@@ -1,0 +1,45 @@
+{
+  "@@locale": "da",
+  "appTitle": "BadPlan",
+  "gameLevel": "Niveau {level}",
+  "@gameLevel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "gameExecutePlan": "UDFØR PLAN!",
+  "gamePlanningPhase": "Planlæg dine træk",
+  "gameExecutingPhase": "Udfører...",
+  "gameMovesRemaining": "Træk: {max} ({remaining} tilbage)",
+  "@gameMovesRemaining": {
+    "placeholders": {
+      "max": { "type": "int" },
+      "remaining": { "type": "int" }
+    }
+  },
+  "gameActionMoveUp": "Op",
+  "gameActionMoveDown": "Ned",
+  "gameActionMoveLeft": "Venstre",
+  "gameActionMoveRight": "Højre",
+  "gameActionJump": "Hop",
+  "gameActionWait": "Vent",
+  "gameActionPickup": "Saml op",
+  "gameGiftsCollected": "Gaver: {collected} / {total}",
+  "@gameGiftsCollected": {
+    "placeholders": {
+      "collected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "gameVictoryTitle": "Perfekt Plan!",
+  "gameVictoryMessage": "Du nåede udgangen!",
+  "gameNextLevel": "Næste Niveau",
+  "gameDefeatTitle": "Dårlig Plan!",
+  "gameDefeatObstacle": "En forhindring fangede dig!",
+  "gameDefeatWater": "Du faldt i vandet!",
+  "gameDefeatOutOfBounds": "Du røg ud af banen!",
+  "gameRetry": "Prøv igen",
+  "gameClearPlan": "Ryd",
+  "gameMaxStepsReached": "Maksimum antal træk nået",
+  "gameEmptyPlan": "Tilføj mindst ét træk før start"
+}

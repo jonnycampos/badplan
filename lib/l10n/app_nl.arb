@@ -1,0 +1,45 @@
+{
+  "@@locale": "nl",
+  "appTitle": "BadPlan",
+  "gameLevel": "Level {level}",
+  "@gameLevel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "gameExecutePlan": "PLAN UITVOEREN!",
+  "gamePlanningPhase": "Plan je stappen",
+  "gameExecutingPhase": "Uitvoeren...",
+  "gameMovesRemaining": "Zetten: {max} ({remaining} over)",
+  "@gameMovesRemaining": {
+    "placeholders": {
+      "max": { "type": "int" },
+      "remaining": { "type": "int" }
+    }
+  },
+  "gameActionMoveUp": "Omhoog",
+  "gameActionMoveDown": "Omlaag",
+  "gameActionMoveLeft": "Links",
+  "gameActionMoveRight": "Rechts",
+  "gameActionJump": "Springen",
+  "gameActionWait": "Wachten",
+  "gameActionPickup": "Pakken",
+  "gameGiftsCollected": "Cadeaus: {collected} / {total}",
+  "@gameGiftsCollected": {
+    "placeholders": {
+      "collected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "gameVictoryTitle": "Perfect Plan!",
+  "gameVictoryMessage": "Je hebt de uitgang met succes bereikt.",
+  "gameNextLevel": "Volgend Level",
+  "gameDefeatTitle": "Slecht Plan!",
+  "gameDefeatObstacle": "Een obstakel heeft je gepakt!",
+  "gameDefeatWater": "Je bent in het water gevallen!",
+  "gameDefeatOutOfBounds": "Je bent van het veld gelopen!",
+  "gameRetry": "Opnieuw",
+  "gameClearPlan": "Wissen",
+  "gameMaxStepsReached": "Maximaal aantal stappen bereikt",
+  "gameEmptyPlan": "Voeg minimaal één actie toe"
+}

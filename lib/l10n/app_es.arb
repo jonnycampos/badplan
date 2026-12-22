@@ -1,0 +1,45 @@
+{
+  "@@locale": "es",
+  "appTitle": "BadPlan",
+  "gameLevel": "Nivel {level}",
+  "@gameLevel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "gameExecutePlan": "¡EJECUTAR PLAN!",
+  "gamePlanningPhase": "Planifica tus pasos",
+  "gameExecutingPhase": "Ejecutando...",
+  "gameMovesRemaining": "Movimientos: {max} ({remaining} restantes)",
+  "@gameMovesRemaining": {
+    "placeholders": {
+      "max": { "type": "int" },
+      "remaining": { "type": "int" }
+    }
+  },
+  "gameActionMoveUp": "Arriba",
+  "gameActionMoveDown": "Abajo",
+  "gameActionMoveLeft": "Izquierda",
+  "gameActionMoveRight": "Derecha",
+  "gameActionJump": "Saltar",
+  "gameActionWait": "Esperar",
+  "gameActionPickup": "Recoger",
+  "gameGiftsCollected": "Regalos: {collected} / {total}",
+  "@gameGiftsCollected": {
+    "placeholders": {
+      "collected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "gameVictoryTitle": "¡Plan Perfecto!",
+  "gameVictoryMessage": "Has llegado a la meta con éxito.",
+  "gameNextLevel": "Siguiente Nivel",
+  "gameDefeatTitle": "¡Mal Plan!",
+  "gameDefeatObstacle": "¡Te ha atrapado un obstáculo!",
+  "gameDefeatWater": "¡Has caído al agua!",
+  "gameDefeatOutOfBounds": "¡Te has salido del mapa!",
+  "gameRetry": "Reintentar",
+  "gameClearPlan": "Limpiar",
+  "gameMaxStepsReached": "Límite de pasos alcanzado",
+  "gameEmptyPlan": "Añade al menos una acción antes de empezar"
+}

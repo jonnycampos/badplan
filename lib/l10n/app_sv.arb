@@ -1,0 +1,45 @@
+{
+  "@@locale": "sv",
+  "appTitle": "BadPlan",
+  "gameLevel": "Nivå {level}",
+  "@gameLevel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "gameExecutePlan": "KÖR PLANEN!",
+  "gamePlanningPhase": "Planera dina drag",
+  "gameExecutingPhase": "Utför...",
+  "gameMovesRemaining": "Drag: {max} ({remaining} kvar)",
+  "@gameMovesRemaining": {
+    "placeholders": {
+      "max": { "type": "int" },
+      "remaining": { "type": "int" }
+    }
+  },
+  "gameActionMoveUp": "Upp",
+  "gameActionMoveDown": "Ner",
+  "gameActionMoveLeft": "Vänster",
+  "gameActionMoveRight": "Höger",
+  "gameActionJump": "Hoppa",
+  "gameActionWait": "Vänta",
+  "gameActionPickup": "Plocka upp",
+  "gameGiftsCollected": "Presenter: {collected} / {total}",
+  "@gameGiftsCollected": {
+    "placeholders": {
+      "collected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "gameVictoryTitle": "Perfekt Plan!",
+  "gameVictoryMessage": "Du nådde utgången!",
+  "gameNextLevel": "Nästa Nivå",
+  "gameDefeatTitle": "Dålig Plan!",
+  "gameDefeatObstacle": "Ett hinder tog dig!",
+  "gameDefeatWater": "Du ramlade i vattnet!",
+  "gameDefeatOutOfBounds": "Du lämnade spelplanen!",
+  "gameRetry": "Försök igen",
+  "gameClearPlan": "Rensa",
+  "gameMaxStepsReached": "Max antal drag nått",
+  "gameEmptyPlan": "Lägg till minst ett drag innan start"
+}

@@ -1,0 +1,45 @@
+{
+  "@@locale": "it",
+  "appTitle": "BadPlan",
+  "gameLevel": "Livello {level}",
+  "@gameLevel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "gameExecutePlan": "ESEGUI PIANO!",
+  "gamePlanningPhase": "Pianifica le tue mosse",
+  "gameExecutingPhase": "Esecuzione...",
+  "gameMovesRemaining": "Mosse: {max} ({remaining} rimaste)",
+  "@gameMovesRemaining": {
+    "placeholders": {
+      "max": { "type": "int" },
+      "remaining": { "type": "int" }
+    }
+  },
+  "gameActionMoveUp": "Su",
+  "gameActionMoveDown": "Giù",
+  "gameActionMoveLeft": "Sinistra",
+  "gameActionMoveRight": "Destra",
+  "gameActionJump": "Salta",
+  "gameActionWait": "Aspetta",
+  "gameActionPickup": "Raccogli",
+  "gameGiftsCollected": "Regali: {collected} / {total}",
+  "@gameGiftsCollected": {
+    "placeholders": {
+      "collected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "gameVictoryTitle": "Piano Perfetto!",
+  "gameVictoryMessage": "Hai raggiunto l'uscita con successo.",
+  "gameNextLevel": "Prossimo Livello",
+  "gameDefeatTitle": "Cattivo Piano!",
+  "gameDefeatObstacle": "Un ostacolo ti ha preso!",
+  "gameDefeatWater": "Sei caduto in acqua!",
+  "gameDefeatOutOfBounds": "Sei uscito dal campo!",
+  "gameRetry": "Riprova",
+  "gameClearPlan": "Cancella",
+  "gameMaxStepsReached": "Limite mosse raggiunto",
+  "gameEmptyPlan": "Aggiungi almeno una mossa prima di iniziare"
+}

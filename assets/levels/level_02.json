@@ -1,0 +1,41 @@
+{
+  "id": "level_02",
+  "levelNumber": 2,
+  "template": "sea",
+  "theme": "underwater",
+  "grid": {
+    "cols": 5,
+    "rows": 5
+  },
+  "start": { "x": 0, "y": 4 },
+  "exit": { "x": 4, "y": 0 },
+  "maxSteps": 12,
+
+  "staticObstacles": [
+    { "type": "reef", "x": 1, "y": 3 },
+    { "type": "red", "x": 2, "y": 2 },
+    { "type": "reef", "x": 3, "y": 2 },
+    { "type": "red", "x": 1, "y": 1 }
+  ],
+
+  "connectedAreas": [],
+
+  "movingObstacles": [
+    {
+      "id": "shark_patrol_1",
+      "type": "shark",
+      "x": 0,
+      "y": 2,
+      "direction": "right",
+      "minCoord": 0,
+      "maxCoord": 1
+    }
+  ],
+
+  "collectibles": [
+    { "id": "pearl_1", "type": "coin", "x": 3, "y": 4, "value": 20 },
+    { "id": "chest_1", "type": "gift", "x": 0, "y": 0, "value": 50 }
+  ],
+
+  "specialTiles": []
+}

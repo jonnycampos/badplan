@@ -1,0 +1,53 @@
+{
+  "id": "level_01",
+  "levelNumber": 1,
+  "template": "land",
+  "theme": "urban_zombie",
+  "grid": {
+    "cols": 5,
+    "rows": 5
+  },
+  "start": { "x": 1, "y": 4 },
+  "exit": { "x": 4, "y": 0 },
+  "maxSteps": 12,
+
+  "staticObstacles": [
+    { "type": "fence", "x": 2, "y": 2 },
+    { "type": "roca", "x": 1, "y": 2 }
+  ],
+
+  "connectedAreas": [
+    {
+      "type": "water",
+      "cells": [
+        { "x": 0, "y": 2 },
+        { "x": 0, "y": 3 },
+        { "x": 0, "y": 4 }
+      ]
+    }
+  ],
+
+  "movingObstacles": [
+    {
+      "id": "zombie_fat_1",
+      "type": "zombie_fat",
+      "x": 0,
+      "y": 1,
+      "direction": "right"
+    },
+    {
+      "id": "zombie_thin_1",
+      "type": "zombie_thin",
+      "x": 4,
+      "y": 3,
+      "direction": "left"
+    }
+  ],
+
+  "collectibles": [
+    { "id": "coin_1", "type": "coin", "x": 3, "y": 3, "value": 10 },
+    { "id": "medkit_1", "type": "gift", "x": 0, "y": 0, "value": 50 }
+  ],
+
+  "specialTiles": []
+}

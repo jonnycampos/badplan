@@ -1,0 +1,45 @@
+{
+  "@@locale": "pt",
+  "appTitle": "BadPlan",
+  "gameLevel": "Nível {level}",
+  "@gameLevel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "gameExecutePlan": "EXECUTAR PLANO!",
+  "gamePlanningPhase": "Planeia os teus passos",
+  "gameExecutingPhase": "A executar...",
+  "gameMovesRemaining": "Movimentos: {max} ({remaining} restantes)",
+  "@gameMovesRemaining": {
+    "placeholders": {
+      "max": { "type": "int" },
+      "remaining": { "type": "int" }
+    }
+  },
+  "gameActionMoveUp": "Cima",
+  "gameActionMoveDown": "Baixo",
+  "gameActionMoveLeft": "Esquerda",
+  "gameActionMoveRight": "Direita",
+  "gameActionJump": "Saltar",
+  "gameActionWait": "Esperar",
+  "gameActionPickup": "Apanhar",
+  "gameGiftsCollected": "Presentes: {collected} / {total}",
+  "@gameGiftsCollected": {
+    "placeholders": {
+      "collected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "gameVictoryTitle": "Plano Perfeito!",
+  "gameVictoryMessage": "Alcançaste a saída com sucesso.",
+  "gameNextLevel": "Próximo Nível",
+  "gameDefeatTitle": "Mau Plano!",
+  "gameDefeatObstacle": "Um obstáculo apanhou-te!",
+  "gameDefeatWater": "Caíste na água!",
+  "gameDefeatOutOfBounds": "Saíste do mapa!",
+  "gameRetry": "Tentar novamente",
+  "gameClearPlan": "Limpar",
+  "gameMaxStepsReached": "Limite de passos atingido",
+  "gameEmptyPlan": "Adiciona pelo menos uma ação antes de começar"
+}
